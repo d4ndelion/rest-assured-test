@@ -2,7 +2,7 @@
 rest-assured = "7.0.0"
 junit = "6.0.0"
 slf4j = "2.0.20"
-jackson = "2.21.3"
+jackson = "2.21.8"
 
 [libraries]
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
@@ -10,6 +10,7 @@ junit = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform = { module = "org.junit.platform:junit-platform-launcher" }
 rest-assured = { module = "io.rest-assured:rest-assured", version.ref = "rest-assured" }
 rest-assured-json-validator = { module = "io.rest-assured:json-schema-validator", version.ref = "rest-assured" }
+rest-assured-json-path = { module = "io.rest-assured:json-path-gpath", version.ref = "rest-assured" }
 slf4j-bom = { module = "org.slf4j:slf4j-bom", version.ref = "slf4j" }
 slf4j = { module = "org.slf4j:slf4j-api" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }

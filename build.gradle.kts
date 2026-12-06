@@ -18,6 +18,7 @@ dependencies {
     testImplementation(libs.slf4j)
     testImplementation(libs.rest.assured)
     testImplementation(libs.rest.assured.json.validator)
+    testRuntimeOnly(libs.rest.assured.json.path)
     testImplementation(libs.jackson.databind)
 }
 

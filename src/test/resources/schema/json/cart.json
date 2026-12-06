@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Generated schema for Cart",
+  "title": "Generated schema for Root",
   "type": "object",
   "properties": {
     "id": {
@@ -9,29 +9,43 @@
     "userId": {
       "type": "number"
     },
-    "date": {
-      "type": "string"
-    },
     "products": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "productId": {
+          "id": {
             "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
           },
           "quantity": {
             "type": "number"
           }
         },
         "required": [
-          "productId",
+          "id",
+          "title",
+          "price",
+          "description",
+          "category",
+          "image",
           "quantity"
         ]
       }
-    },
-    "__v": {
-      "type": "number"
     }
   },
   "required": [

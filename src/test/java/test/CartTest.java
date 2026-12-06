@@ -6,6 +6,8 @@ import io.restassured.mapper.ObjectMapperType;
 import model.CartDto;
 import model.CartProductDto;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
 
@@ -32,7 +34,7 @@ public class CartTest implements BaseTest {
     }
 
     @Test
-    public void testGetCartById() {
+    public void testGetCartByValidId() {
         given()
                 .spec(api().requestSpecification())
                 .when()
@@ -40,7 +42,19 @@ public class CartTest implements BaseTest {
                 .then()
                 .spec(api().responseSpecification())
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CartApi.Schema.CART.path()));
+                .body(matchesJsonSchemaInClasspath(CartApi.Schema.CART_REDUCED.path()));
+    }
+
+    @ParameterizedTest
+    @CsvSource(value = {"999999999999999", "-1", "one"})
+    public void testGetCartByInvalidId(String invalidId) {
+        given()
+                .spec(api().requestSpecification())
+                .when()
+                .get("/{id}", invalidId)
+                .then()
+                .spec(api().responseSpecification())
+                .statusCode(400);
     }
 
     @Test
@@ -100,6 +114,6 @@ public class CartTest implements BaseTest {
                 .then()
                 .spec(api().responseSpecification())
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CartApi.Schema.CART.path()));
+                .body(matchesJsonSchemaInClasspath(CartApi.Schema.CART_REDUCED.path()));
     }
 }

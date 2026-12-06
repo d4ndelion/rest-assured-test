@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.*;
 
 public class ProductTest implements BaseTest {
 
@@ -37,7 +38,10 @@ public class ProductTest implements BaseTest {
                 .then()
                 .spec(api().responseSpecification())
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(ProductApi.Schema.PRODUCT.path()));
+                .body(matchesJsonSchemaInClasspath(ProductApi.Schema.PRODUCT.path()))
+                .body("id", equalTo(1))
+                .body("title", not(blankOrNullString()))
+                .body("price", greaterThan(0.0f));
     }
 
     @Test

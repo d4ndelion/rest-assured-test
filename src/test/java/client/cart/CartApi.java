@@ -17,6 +17,12 @@ public class CartApi extends CartSpecification implements BaseApi {
             public String path() {
                 return "schema/json/cart.json";
             }
+        },
+        CART_REDUCED {
+            @Override
+            public String path() {
+                return "schema/json/cart_reduced.json";
+            }
         }
     }
 }
